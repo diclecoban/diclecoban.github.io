@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dicle Çoban · Bilgisayar Mühendisi</title>
+<meta name="description" content="Dicle Çoban’ın makine öğrenmesi, backend, veri mühendisliği ve iOS projeleri.">
+<link rel="icon" href="form.svg">
+<link rel="stylesheet" href="style.css">
+<header><a class="logo" href="#">dc<span>.</span></a><nav>
+<a href="#projects" data-en="Projects">Projeler</a>
+<a href="#about" data-en="About">Hakkımda</a>
+<a href="#contact" data-en="Contact">İletişim</a>
+<button id="lang" aria-label="English">EN</button></nav></header>
+<main>
+<section class="hero">
+<div><small data-en="Computer Engineer">Bilgisayar Mühendisi</small>
+<h1>Dicle Çoban<span>.</span></h1>
+<p data-en="I’m a recent graduate of Gebze Technical University. I build backend services and machine learning models, with a particular interest in how models perform on new data.">Gebze Teknik Üniversitesi’nden yeni mezun oldum. Backend servisleri ve makine öğrenmesi modelleri geliştiriyorum. Özellikle modellerin yeni verilerle nasıl çalıştığını araştırıyorum.</p>
+<div class="links"><a class="cta" href="#projects" data-en="Explore projects ↓">Projelerimi incele ↓</a><a href="https://github.com/diclecoban">GitHub ↗</a><a href="https://www.linkedin.com/in/dicle-çoban-9811b3259/">LinkedIn ↗</a></div></div>
+<img src="form.svg" alt="" width="430" height="420">
+</section>
+<section id="projects"><h2 data-en="Selected projects">Seçili projeler</h2>
+<div class="grid">
+<a href="https://github.com/diclecoban/Graduation-Project">
+<small data-en="01 / Machine learning">01 / Makine öğrenmesi</small>
+<h3 data-en="Battery lifetime prediction">Pil ömrü tahmini</h3>
+<p data-en="My graduation project uses the first 100 charge cycles to predict lithium-ion battery life. I tested why prediction errors grew when moving between the MATR and HUST datasets and measured how much calibration helped.">Bitirme projemde ilk 100 şarj döngüsünden lityum iyon pillerin ömrünü tahmin ettim. MATR ve HUST veri kümeleri arasında geçişte hatanın neden arttığını ve kalibrasyonun etkisini inceledim.</p>
+<b>Python · CatBoost · Random Forest</b></a>
+<a href="https://github.com/diclecoban/Daily-Reward-Api-Application">
+<small>02 / Backend</small><h3>Daily Reward API</h3>
+<p data-en="A game API that rewards consecutive daily logins. A database lock serializes simultaneous claims from the same player so only one succeeds. A second claim returns HTTP 409.">Oyuncuların art arda giriş yaptığı günlere göre ödül hesaplayan bir REST API. Veritabanı kilidi, aynı oyuncudan gelen eşzamanlı istekleri sıraya alıyor. Böylece ilk istek ödülü alırken ikincisi HTTP 409 yanıtı alıyor.</p>
+<b>Spring Boot · PostgreSQL · Docker</b></a>
+<a href="https://github.com/diclecoban/BigData-AirQuality">
+<small data-en="03 / Data engineering">03 / Veri mühendisliği</small><h3 data-en="Istanbul air quality">İstanbul’da hava kalitesi</h3>
+<p data-en="A pipeline for monitoring and predicting air quality in Istanbul. Kafka collects incoming readings, Spark processes the stream, and MLflow tracks experiments with models trained on historical data.">İstanbul’da hava kalitesini izleyen ve tahmin üreten bir veri hattı. Kafka üzerinden gelen ölçümleri Spark işliyor. MLflow, geçmiş verilerle eğitilen modellerin deney sonuçlarını karşılaştırmayı sağlıyor.</p>
+<b>Kafka · PySpark · MLflow</b></a>
+<a href="https://github.com/diclecoban/InSight">
+<small data-en="04 / Mobile development">04 / Mobil geliştirme</small><h3>InSight</h3>
+<p data-en="An iOS app that scans skincare product information and displays a three-level risk rating. The SwiftUI client connects to an Express API that handles email verification and session renewal.">Kozmetik ürünlerinin bilgilerini tarayıp üç seviyeli bir risk değerlendirmesi sunan iOS uygulaması. SwiftUI arayüzü, e-posta doğrulama ve oturum yenileme işlemleri için Express API’ye bağlanıyor.</p>
+<b>SwiftUI · Node.js · PostgreSQL</b></a>
+</div></section>
+<section id="about"><h2 data-en="About me">Hakkımda</h2>
+<div><p data-en="I studied Computer Engineering at Gebze Technical University from 2022 to 2026 and spent time at Mendel University in Brno as an exchange student.">2022–2026 yılları arasında Gebze Teknik Üniversitesi’nde Bilgisayar Mühendisliği okudum. Değişim programıyla Brno’daki Mendel Üniversitesi’nde eğitim aldım.</p>
+<p data-en="During my internships, I worked on Django backend services and REST APIs at Telenity and SAP ERP development with ABAP at Nagarro + MBIS. As Core Team Lead at GDG Gebze, I organized technical events and workshops.">Telenity’deki stajımda Django ve REST API’leri, Nagarro + MBIS’te ise SAP ERP ve ABAP üzerine çalıştım. GDG Gebze’de çekirdek ekip lideri olarak teknik etkinlikler ve atölyeler düzenledim.</p></div></section>
+</main>
+<footer id="contact"><small data-en="Contact">İletişim</small><a href="mailto:diclecoban02@gmail.com">diclecoban02@gmail.com ↗</a></footer>
+<script>
+const button=document.querySelector('button')
+const translations=document.querySelectorAll('[data-en]')
+translations.forEach(el=>el.dataset.tr=el.textContent)
+function setLanguage(en){
+ const code=en?'en':'tr'
+ document.documentElement.lang=code
+ translations.forEach(el=>el.textContent=el.dataset[code])
+ document.title='Dicle Çoban · '+document.querySelector('small').textContent
+ button.textContent=en?'TR':'EN'
+ button.setAttribute('aria-label',en?'Türkçe':'English')
+}
+button.onclick=()=>setLanguage(document.documentElement.lang==='tr')
+setLanguage(!navigator.language.startsWith('tr'))
+</script>
+</html>
