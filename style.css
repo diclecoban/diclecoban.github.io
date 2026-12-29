@@ -21,11 +21,11 @@ p{line-height:1.6;color:#504e57;margin:0 0 24px}
 .cta:hover,button:hover{background:#623bd5;color:white}
 h2{font-size:clamp(42px,5vw,64px);margin:0 0 32px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid a{background:#eae5fc;border-radius:20px;padding:36px;position:relative;display:flex;flex-direction:column}
-.grid a:nth-child(2){background:#e1eee6}
-.grid a:nth-child(3){background:#e1ebf6}
-.grid a:last-child{background:#f7e6dc}
-.grid a:after{content:'↗';position:absolute;right:28px;top:24px;font-size:30px}
+.grid > a,.grid > article{background:#eae5fc;border-radius:20px;padding:36px;position:relative;display:flex;flex-direction:column}
+.grid > a:nth-child(2){background:#e1eee6}
+.grid > a:nth-child(3){background:#e1ebf6}
+.grid .guide{background:#f6e2ef}
+.grid > a:after{content:'↗';position:absolute;right:28px;top:24px;font-size:30px}
 .grid small{color:inherit;font-size:12px}
 h3{font-size:clamp(32px,3.1vw,44px);margin-top:42px}
 b{margin-top:auto;line-height:1.6}
@@ -34,7 +34,7 @@ b{margin-top:auto;line-height:1.6}
 footer{padding-bottom:80px}
 footer a{display:inline-block;font-size:clamp(22px,5vw,68px)}
 @media(max-width:900px){
-.links{gap:16px;font-size:14px}.grid a{padding:28px 22px}.grid a:after{right:16px;top:18px}
+.links{gap:16px;font-size:14px}.grid > a,.grid > article{padding:28px 22px}.grid > a:after{right:16px;top:18px}
 }
 @media(max-width:760px){
 header{height:70px}nav{gap:12px;font-size:13px}button{padding:6px 9px}
@@ -45,10 +45,13 @@ h1{font-size:15vw}.hero{padding:44px 0 26px}img{width:72%;max-width:300px;displa
 }
 .links{flex-wrap:wrap;gap:20px}
 .cv{color:#623bd5;border:1px solid;border-radius:32px;padding:14px 18px}
-.grid .robot{grid-column:1/-1;background:#f3ebd6}
-.grid a:nth-child(4){background:#f7e6dc}
+.grid .robot{background:#f3ebd6}
+.grid > a:nth-child(4){background:#f7e6dc}
 .experience{display:flex;justify-content:space-between;border-top:1px solid #ccc;margin-top:34px;padding-top:54px}
 .experience div{width:51%}
 .experience p{margin:12px 0 36px}
 .experience h3{margin:14px 0 8px}
 @media(max-width:760px){.experience{display:block}.experience div{width:auto}.links{gap:14px}}
+
+.actions{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:22px;font-size:15px;font-weight:bold}
+.actions a{text-decoration:underline;text-underline-offset:4px;padding:6px 0}
