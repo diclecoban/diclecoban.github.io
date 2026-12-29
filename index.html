@@ -26,11 +26,12 @@
 <h3 data-en="Battery lifetime prediction">Pil ömrü tahmini</h3>
 <p data-en="Can the first 100 cycles tell us how long a lithium-ion battery will last? I compared seven models on two datasets and investigated why their predictions changed when I switched datasets.">Bir lityum iyon pilin ömrünü ilk 100 döngüden tahmin edebilir miyiz? İki veri kümesinde yedi modeli karşılaştırdım ve veri kümesi değiştiğinde tahminlerin neden sapma gösterdiğini araştırdım.</p>
 <b>Python · CatBoost · Random Forest</b>
-<button id="preview" aria-haspopup="dialog" aria-controls="study" data-en="Preview project">Projeyi önizle</button></article>
-<a href="https://github.com/diclecoban/BigData-AirQuality">
+<button id="preview" class="preview" aria-haspopup="dialog" aria-controls="study" data-en="Preview project">Projeyi önizle</button></article>
+<article class="air">
 <small data-en="02 / Data engineering">02 / Veri mühendisliği</small><h3 data-en="Istanbul air quality">İstanbul’da hava kalitesi</h3>
 <p data-en="A pipeline for monitoring and predicting air quality in Istanbul. Kafka collects incoming readings, Spark processes the stream, and MLflow tracks experiments with models trained on historical data.">İstanbul’da hava kalitesini izleyen ve tahmin üreten bir veri hattı. Kafka üzerinden gelen ölçümleri Spark işliyor. MLflow, geçmiş verilerle eğitilen modellerin deney sonuçlarını karşılaştırmayı sağlıyor.</p>
-<b>Kafka · PySpark · MLflow</b></a>
+<b>Kafka · PySpark · MLflow</b>
+<button class="preview" aria-haspopup="dialog" aria-controls="airStudy" data-en="Preview project">Projeyi önizle</button></article>
 <a href="https://github.com/diclecoban/InSight">
 <small data-en="03 / Mobile development">03 / Mobil geliştirme</small><h3>InSight</h3>
 <p data-en="An iOS app that scans skincare product information and displays a three-level risk rating. The SwiftUI client connects to an Express API that handles email verification and session renewal.">Kozmetik ürünlerinin bilgilerini tarayıp üç seviyeli bir risk değerlendirmesi sunan iOS uygulaması. SwiftUI arayüzü, e-posta doğrulama ve oturum yenileme işlemleri için Express API’ye bağlanıyor.</p>
@@ -85,7 +86,7 @@
 <p data-en="With all 34 features, CatBoost led on MATR and Random Forest on HUST. Select a dataset to compare all seven models.">34 özelliğin tamamını kullandığımda MATR’da CatBoost, HUST’ta Random Forest öne çıktı. Yedi modeli karşılaştırmak için veri kümesini seçebilirsin.</p>
 <p data-en="Scores show mean R² across five runs. Higher scores indicate a better fit.">Puanlar beş deneyin ortalama R² değerini gösteriyor. Yüksek değer, modelin veriye daha iyi uyduğunu gösterir.</p></div>
 <div class="chart"><div class="switch"><strong data-en="Mean R²">Ortalama R²</strong><div><button>MATR</button> <button>HUST</button></div></div>
-<div id="scores" aria-live="polite"></div></div></section>
+<div id="scores" class="scores" aria-live="polite"></div></div></section>
 <section class="panel" id="transfer" hidden>
 <div><h3 data-en="What changed on new data?">Yeni veride ne değişti?</h3>
 <p data-en="Calibrating with 20 labeled cells from the target dataset improved R². In both cases, predicting the target mean still performed better.">Hedef kümeden ömrü bilinen 20 pille kalibrasyon yaptığımda R² yükseldi. Yine de her iki durumda hedef kümenin ortalamasını kullanmak daha iyi sonuç verdi.</p>
@@ -105,6 +106,46 @@
 <figure><a href="figures/pipeline.png" target="_blank" rel="noopener"><img src="figures/pipeline.png" alt="Data preparation and modeling"><span data-en="View full size">Tam boy aç</span></a><figcaption data-en="Final presentation · Slide 6 · Data preparation and modeling">Final sunumu · Slayt 6 · Veri hazırlama ve modelleme</figcaption></figure>
 </section>
 <div class="actions"><a href="https://github.com/diclecoban/Graduation-Project" data-en="View on GitHub">GitHub’da incele</a><a href="https://github.com/diclecoban/Graduation-Project/blob/HEAD/outputs/results_v2_34feat_log/results_summary.csv" data-en="Results (CSV)">Sonuçlar (CSV)</a></div>
+</dialog>
+<dialog id="airStudy" aria-labelledby="airTitle">
+<div class="studyHead">
+<form method="dialog"><button autofocus data-en="Close">Kapat</button></form>
+<small data-en="Data engineering">Veri mühendisliği</small>
+<h2 id="airTitle" data-en="Istanbul air quality">İstanbul’da hava kalitesi</h2>
+<div class="chapters">
+<button aria-controls="airSummary" data-en="Overview">Özet</button>
+<button aria-controls="trends" data-en="Trends">Eğilimler</button>
+<button aria-controls="forecast" data-en="Models">Modeller</button>
+<button aria-controls="pipeline" data-en="Pipeline">Veri hattı</button>
+</div></div>
+<section class="panel" id="airSummary">
+<div><h3 data-en="30 stations on one map">Tek haritada 30 istasyon</h3>
+<p data-en="The dashboard maps Istanbul’s air quality index (AQI) by station. The feed beside the map pairs each score with PM10 and nitrogen dioxide readings.">Panel, İstanbul’daki istasyonların hava kalitesi endeksini (AQI) haritada gösteriyor. Yanındaki listede her istasyonun puanı, PM10 ve azot dioksit değerleriyle birlikte yer alıyor.</p>
+<p data-en="This local replay uses 263,520 synthetic hourly records for 2024. All charts and model results in this preview use simulated data.">Bu yerel demoda 2024 için üretilen 263.520 saatlik kayıt kullanıldı. Önizlemedeki tüm grafikler ve model sonuçları sentetik verilere dayanıyor.</p></div>
+<figure><a href="figures/network.png" target="_blank" rel="noopener"><img src="figures/network.png" loading="lazy" alt="Station dashboard · Synthetic replay"><span data-en="View full size">Tam boy aç</span></a><figcaption data-en="Station dashboard · Synthetic replay">İstasyon paneli · Sentetik veri gösterimi</figcaption><a class="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figure>
+</section>
+<section class="panel" id="trends" hidden>
+<div><h3 data-en="When does the index peak?">Endeks ne zaman yükseliyor?</h3>
+<p data-en="In the simulated year, the average index peaks around 8 am and 6 pm. Monthly averages are highest in winter and lowest in July.">Simülasyonda ortalama endeks sabah 08.00 ve akşam 18.00 civarında zirveye çıkıyor. Aylık ortalamalar kışın en yüksek, temmuzda en düşük seviyede.</p>
+<p data-en="These patterns reflect how the test data was generated. They cannot establish actual pollution trends in Istanbul.">Bu örüntüler test verisinin nasıl üretildiğini yansıtıyor. İstanbul’daki gerçek kirlilik eğilimleri hakkında sonuç çıkarmak için saha ölçümleri gerekiyor.</p></div>
+<figure><a href="figures/aqi-trends.png" target="_blank" rel="noopener"><img src="figures/aqi-trends.png" loading="lazy" alt="Final report · Hourly and monthly AQI"><span data-en="View full size">Tam boy aç</span></a><figcaption data-en="Final report · Hourly and monthly AQI">Final raporu · Saatlik ve aylık AQI</figcaption></figure>
+</section>
+<section class="panel" id="forecast" hidden>
+<div><h3 data-en="How far ahead can we forecast?">Tahmin süresi neyi değiştiriyor?</h3>
+<p data-en="Gradient-boosted trees (GBT) narrowly led on one-hour RMSE. Their error increased at three and six hours. Linear regression had the lowest mean absolute error (MAE).">Bir saatlik tahminde en düşük RMSE değerini küçük bir farkla GBT modeli verdi. Üç ve altı saatlik tahminlerde hata arttı. Ortalama mutlak hatada (MAE) doğrusal regresyon öne çıktı.</p>
+<p data-en="Both metrics measure error in AQI points. Lower is better. RMSE gives larger errors more weight.">İki ölçüt de hatayı AQI puanıyla ifade ediyor. Düşük değer daha iyi. RMSE büyük hatalara daha fazla ağırlık veriyor.</p></div>
+<div class="chart"><div class="switch"><strong data-en="Test error">Test hatası</strong><div><button>RMSE</button> <button>MAE</button></div></div>
+<div id="errors" class="scores" aria-live="polite"></div>
+<p class="note" data-en="Synthetic data · Chronological split of 70% training, 15% validation and 15% testing.">Sentetik veriler zaman sırasıyla %70 eğitim, %15 doğrulama ve %15 test için ayrıldı.</p></div>
+</section>
+<section class="panel" id="pipeline" hidden>
+<div><h3 data-en="From readings to forecasts">Ölçümden tahmine</h3>
+<p data-en="Kafka receives station and weather data. Spark processes incoming events and builds features from historical records. MLlib trains the forecast models and MLflow tracks the experiments.">Kafka istasyon ve hava durumu verilerini alıyor. Spark gelen kayıtları işliyor ve geçmiş ölçümlerden özellikler çıkarıyor. MLlib tahmin modellerini eğitirken MLflow deney sonuçlarını kaydediyor.</p>
+<p data-en="The dashboard can also read local CSV files. This view shows daily AQI, individual pollutants and the 24-hour cycle.">Panel yerel CSV dosyalarını da okuyabiliyor. Bu görünümde günlük endeks, kirletici düzeyleri ve 24 saatlik değişim birlikte izlenebiliyor.</p></div>
+<div><ol class="stages"><li>Kafka</li><li>Spark</li><li>MLlib</li><li>MLflow</li></ol>
+<figure><a href="figures/charts.png" target="_blank" rel="noopener"><img src="figures/charts.png" loading="lazy" alt="Local dashboard · Synthetic data"><span data-en="View full size">Tam boy aç</span></a><figcaption data-en="Local dashboard · Synthetic data">Yerel panel · Sentetik veriler</figcaption></figure></div>
+</section>
+<div class="actions"><a href="https://github.com/diclecoban/BigData-AirQuality" data-en="View on GitHub">GitHub’da incele</a><a href="https://github.com/diclecoban/BigData-AirQuality/blob/HEAD/final_report/final_report.tex" data-en="Report source">Rapor kaynağı</a></div>
 </dialog>
 <script>
 const button=document.querySelector('button')
@@ -131,6 +172,22 @@ function plot(dataset){
  .map(([name,value])=>`<div>${name}<i aria-hidden="true" style="--score:${value*100}%"></i><b>${format.format(value)}</b></div>`).join('')
 }
 options.forEach(el=>el.onclick=()=>plot(el.textContent))
+// Test metrics from final_report/final_report.tex, in AQI points.
+const airStudy=document.querySelector('#airStudy')
+const metrics=airStudy.querySelectorAll('.switch button')
+function plotErrors(metric){
+ const en=document.documentElement.lang==='en'
+ const unit=en?'h':'sa'
+ const values=metric==='RMSE'?[86.23,86.12,86.04,87.19,90.88]:[35.12,38.54,36.99,43.05,46.64]
+ const names=[en?'Linear regression':'Doğrusal regresyon','Random Forest','GBT','GBT','GBT']
+ const format=new Intl.NumberFormat(en?'en':'tr',{minimumFractionDigits:2})
+ metrics.forEach(el=>el.setAttribute('aria-pressed',el.textContent===metric))
+ document.querySelector('#errors').innerHTML=values.map((v,i)=>({v,name:names[i]+' · '+[1,1,1,3,6][i]+' '+unit})).sort((a,b)=>a.v-b.v)
+ .map(({v,name})=>`<div>${name}<i aria-hidden="true" style="--score:${v}%"></i><b>${format.format(v)}</b></div>`).join('')
+}
+metrics.forEach(el=>el.onclick=()=>plotErrors(el.textContent))
+document.querySelectorAll('.preview').forEach(trigger=>{
+const study=document.getElementById(trigger.getAttribute('aria-controls'))
 const chapters=study.querySelectorAll('.chapters button')
 function selectChapter(active){
  chapters.forEach(control=>{
@@ -141,9 +198,10 @@ function selectChapter(active){
  study.scrollTop=0
 }
 chapters.forEach(control=>control.onclick=()=>selectChapter(control))
-document.querySelector('.battery').onclick=()=>{
+trigger.closest('article').onclick=()=>{
  selectChapter(chapters[0])
- plot('MATR')
+ if(study===airStudy)plotErrors('RMSE')
+ else plot('MATR')
  study.showModal()
  study.scrollTop=0
 }
@@ -152,5 +210,6 @@ study.onclick=e=>{
  const r=study.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)study.close()
 }
+})
 </script>
 </html>
