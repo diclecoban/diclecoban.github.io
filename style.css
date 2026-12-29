@@ -24,7 +24,6 @@ h2{font-size:clamp(42px,5vw,64px);margin:0 0 32px}
 .grid > a,.grid > article{background:#eae5fc;border-radius:20px;padding:36px;position:relative;display:flex;flex-direction:column}
 .grid > a:nth-child(2){background:#e1ebf6}
 .grid .guide{grid-column:1/-1;background:#f6e2ef}
-.grid > a:after{content:'↗';position:absolute;right:28px;top:24px;font-size:30px}
 .grid small{color:inherit;font-size:12px}
 h3{font-size:clamp(32px,3.1vw,44px);margin-top:42px}
 b{margin-top:auto;line-height:1.6}
@@ -33,8 +32,7 @@ b{margin-top:auto;line-height:1.6}
 footer{padding-bottom:80px}
 footer a{display:inline-block;font-size:clamp(22px,5vw,68px)}
 @media(max-width:900px){
-.links{gap:16px;font-size:14px}.grid > a,.grid > article{padding:28px 22px}.grid > a:after{right:16px;top:18px}
-}
+.links{gap:16px;font-size:14px}.grid > a,.grid > article{padding:28px 22px}}
 @media(max-width:760px){
 header{height:70px}nav{gap:12px;font-size:13px}button{padding:6px 9px}
 .hero,#about{display:block}.hero>div,#about div{width:auto}
