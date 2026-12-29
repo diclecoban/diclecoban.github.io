@@ -39,9 +39,9 @@
 <button class="preview" aria-haspopup="dialog" aria-controls="insightStudy" data-en="Preview project">Projeyi önizle</button></article>
 <article class="robot">
 <small data-en="04 / Robotics · Team project">04 / Robotik · Ekip projesi</small><h3>FireBot G7</h3>
-<p data-en="Our eight-person team built an autonomous rescue robot. I led the Unity digital twin and designed a 3D dashboard that maps the robot’s location, people in need of rescue and the direction of distress calls. I also helped integrate computer vision and audio navigation.">Sekiz kişilik ekibimizle otonom bir arama kurtarma robotu geliştirdik. Unity’de dijital ikiz çalışmalarına liderlik ettim. Robotun konumunu, tespit edilen kişileri ve yardım seslerinin yönünü gösteren 3B paneli tasarladım. Görüntü işleme ve sesle yön bulma modüllerinin entegrasyonuna da katkı sağladım.</p>
+<p data-en="Our eight-person team built an autonomous rescue robot. I developed the entire Unity digital twin, bringing the robot’s position, sensor alerts and camera feed together on one operator dashboard.">Sekiz kişilik ekibimizle otonom bir arama kurtarma robotu geliştirdik. Unity’deki dijital ikiz modülünün tamamını ben geliştirdim. Robotun konumunu, sensör uyarılarını ve kamera görüntüsünü tek bir operatör panelinde birleştirdim.</p>
 <b>Unity · C# · WebSocket</b>
-<div class="actions"><a href="https://nziyak.github.io/GTU-CSE396-25.26-Group7/" data-en="Team website">Proje sitesi</a><a href="https://github.com/diclecoban/Group7-DigitalTwin/tree/HEAD/Assets/Scenes/Scripts/MOD05" data-en="Unity code">Unity kodu</a></div>
+<button class="preview" aria-haspopup="dialog" aria-controls="fireStudy" data-en="Preview project">Projeyi önizle</button>
 </article>
 <article class="guide">
 <small data-en="05 / Web development">05 / Web geliştirme</small><h3>ShEducate</h3>
@@ -190,6 +190,56 @@
 </section>
 <div class="actions"><a href="https://github.com/diclecoban/InSight" data-en="View on GitHub">GitHub’da incele</a></div>
 </dialog>
+<dialog id="fireStudy" aria-labelledby="fireTitle">
+<div class="studyHead">
+<form method="dialog"><button autofocus data-en="Close">Kapat</button></form>
+<small data-en="Robotics · MOD-05">Robotik · MOD-05</small>
+<h2 id="fireTitle">FireBot G7</h2>
+<div class="chapters">
+<button aria-controls="fireUnity">Unity</button>
+<button aria-controls="fireData" data-en="Telemetry">Telemetri</button>
+<button aria-controls="fireVideo">Demo</button>
+<button aria-controls="fireTeam" data-en="Team">Ekip</button>
+</div></div>
+<section class="panel" id="fireUnity">
+<div><h3 data-en="The operator’s view">Operatörün gözünden</h3>
+<p data-en="I built the Unity digital twin in C#. The dashboard places the robot on a floor plan and marks where it detects people. Pin colors distinguish a person standing, lying down or trapped.">Unity’de C# ile geliştirdiğim dijital ikiz, robotun konumunu ve tespit edilen kişileri kat planında gösteriyor. İşaretlerin rengi kişinin ayakta, yerde veya sıkışmış olduğunu belirtiyor.</p>
+<p data-en="I connected the interface to the team’s backend over WebSocket. The panel combines environmental alerts with a visual bearing for distress calls.">Arayüzü WebSocket üzerinden ekibin sunucusuna bağladım. Operatör, sıcaklık ve duman uyarılarını izlerken yardım sesinin geldiği yönü haritada görebiliyor.</p></div>
+<figure><a href="figures/fire-unity.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/fire-unity.png" alt="FireBot G7 · Unity MOD-05"><span data-en="View full size">Tam boy aç</span></a>
+<figcaption data-en="Unity simulation · Camera offline">Unity simülasyonu · Kamera bağlı değil</figcaption></figure>
+</section>
+<section class="panel" id="fireData" hidden>
+<div><h3 data-en="12 seconds of sensor data">12 saniyelik sensör kaydı</h3>
+<p data-en="Move the slider through seven sample readings from my Unity repository. At 6.5 seconds the robot is stuck, smoke is detected and the acoustic sensor reports a bearing of 78°.">Unity depomdaki yedi örnek kaydı incelemek için sürgüyü hareket ettir. 6,5. saniyede robot sıkışıyor, duman algılanıyor ve ses sensörü 78° yönünü bildiriyor.</p>
+<a class="sourceLink" href="https://github.com/diclecoban/Group7-DigitalTwin/blob/main/Assets/StreamingAssets/telemetry.json" data-en="View sample data">Örnek veriyi incele</a></div>
+<div class="chart telemetry">
+<label for="fireRange" data-en="Simulation time">Simülasyon zamanı</label><output for="fireRange" id="fireTime"></output>
+<input type="range" min="0" max="6" value="4" id="fireRange">
+<dl aria-live="polite">
+<dt data-en="Position (X, Y)">Konum (X, Y)</dt><dd></dd>
+<dt data-en="Temperature">Sıcaklık</dt><dd></dd>
+<dt data-en="Smoke">Duman</dt><dd></dd>
+<dt data-en="Person">Kişi</dt><dd></dd>
+<dt data-en="Sound bearing">Ses yönü</dt><dd></dd>
+<dt data-en="Robot stuck">Robot sıkıştı</dt><dd></dd>
+</dl></div></section>
+<section class="panel" id="fireVideo" hidden>
+<div><h3 data-en="The dashboard in action">Panel nasıl çalışıyor?</h3>
+<p data-en="This excerpt from our team demo shows the telemetry panel, camera feed and floor plan. The controls below the map let the operator steer, stop the robot or switch to autonomous mode.">Ekip demosunun bu bölümünde telemetri paneli, kamera görüntüsü ve kat planı görülüyor. Operatör haritanın altındaki kontrollerle robotu yönlendirebiliyor, durdurabiliyor veya otonom moda alabiliyor.</p>
+<p data-en="I also built the Unity side of push-to-talk. It encodes the recording as a WAV file and sends it to the speech recognition service over WebSocket.">Bas-konuş özelliğinin Unity tarafını da geliştirdim. Ses kaydını WAV biçimine dönüştürüp WebSocket üzerinden konuşma tanıma servisine iletiyorum.</p>
+<a class="sourceLink" href="https://youtu.be/pukPrtGTnvk?t=114" data-en="Watch the original with audio">Sesli orijinal videoyu izle</a></div>
+<figure><video controls playsinline preload="none" muted poster="figures/fire-poster.png" src="figures/firebot-demo.mp4"></video>
+<figcaption data-en="Team demo · 01:54–02:31 · Silent excerpt">Ekip demosu · 01:54–02:31 · Sessiz kesit</figcaption></figure></section>
+<section class="panel" id="fireTeam" hidden>
+<div><h3 data-en="One robot, eight teammates">Bir robot, sekiz kişilik ekip</h3>
+<p data-en="Our team combined a camera, microphones and environmental sensors on an autonomous reconnaissance robot. I was responsible for the full Unity module (MOD-05), from the 3D interface to the data connection.">Ekibimiz otonom keşif robotunda kamera, mikrofon ve çevre sensörlerini bir araya getirdi. 3B arayüzden veri bağlantısına kadar Unity modülünün (MOD-05) tamamından sorumluydum.</p>
+<p data-en="I also helped integrate computer vision (MOD-02) and supported acoustic navigation (MOD-03).">Ayrıca görüntü işleme modülünün (MOD-02) entegrasyonuna ve sesle yön bulma çalışmalarına (MOD-03) destek verdim.</p>
+<a class="sourceLink" href="https://nziyak.github.io/GTU-CSE396-25.26-Group7/team.html" data-en="View team roles">Görev dağılımını incele</a></div>
+<figure><img loading="lazy" src="figures/firebot.jpg" alt="FireBot G7"><figcaption data-en="FireBot G7 prototype · Team website">FireBot G7 prototipi · Ekip sitesi</figcaption></figure></section>
+<div class="actions"><a href="https://github.com/diclecoban/Group7-DigitalTwin" data-en="My Unity repository">Unity depom</a>
+<a href="https://nziyak.github.io/GTU-CSE396-25.26-Group7/" data-en="Team website">Proje sitesi</a>
+<a href="https://github.com/nziyak/GTU-CSE396-25.26-Group7" data-en="Team repository">Ekip deposu</a></div>
+</dialog>
 <script>
 const button=document.querySelector('button')
 const translations=document.querySelectorAll('[data-en]')
@@ -229,10 +279,30 @@ function plotErrors(metric){
  .map(({v,name})=>`<div>${name}<i aria-hidden="true" style="--score:${v}%"></i><b>${format.format(v)}</b></div>`).join('')
 }
 metrics.forEach(el=>el.onclick=()=>plotErrors(el.textContent))
+// Group7-DigitalTwin/Assets/StreamingAssets/telemetry.json
+const readings=[{"timestamp_ms":0,"posX":1.0,"posY":1.0,"temperature":24.5,"smokeDetected":false,"victimStatus":"NONE","isStuck":false,"priorityLevel":0,"acousticHit":false,"acousticAngle":0.0},{"timestamp_ms":1000,"posX":2.0,"posY":1.5,"temperature":31.2,"smokeDetected":false,"victimStatus":"STANDING","isStuck":false,"priorityLevel":3,"acousticHit":false,"acousticAngle":0.0},{"timestamp_ms":2500,"posX":3.5,"posY":2.5,"temperature":42.8,"smokeDetected":false,"victimStatus":"LYING","isStuck":false,"priorityLevel":2,"acousticHit":true,"acousticAngle":35.0},{"timestamp_ms":4000,"posX":5.0,"posY":3.0,"temperature":55.0,"smokeDetected":true,"victimStatus":"TRAPPED","isStuck":false,"priorityLevel":1,"acousticHit":true,"acousticAngle":62.0},{"timestamp_ms":6500,"posX":6.0,"posY":4.0,"temperature":58.5,"smokeDetected":true,"victimStatus":"TRAPPED","isStuck":true,"priorityLevel":1,"acousticHit":true,"acousticAngle":78.0},{"timestamp_ms":9000,"posX":7.0,"posY":5.5,"temperature":47.0,"smokeDetected":true,"victimStatus":"LYING","isStuck":false,"priorityLevel":2,"acousticHit":false,"acousticAngle":0.0},{"timestamp_ms":12000,"posX":8.5,"posY":6.0,"temperature":36.4,"smokeDetected":false,"victimStatus":"STANDING","isStuck":false,"priorityLevel":3,"acousticHit":false,"acousticAngle":0.0}]
+const slider=document.querySelector('#fireRange')
+const fireStudy=document.querySelector('#fireStudy')
+const demo=fireStudy.querySelector('video')
+function showReading(){
+ const row=readings[slider.value]
+ const en=document.documentElement.lang==='en'
+ const num=value=>value.toLocaleString(en?'en':'tr')
+ const time=num(row.timestamp_ms/1000)+' s'
+ slider.setAttribute('aria-valuetext',time)
+ document.querySelector('#fireTime').value=time
+ const status=en?{NONE:'None detected',STANDING:'Standing',LYING:'Lying down',TRAPPED:'Trapped'}:{NONE:'Algılanmadı',STANDING:'Ayakta',LYING:'Yerde',TRAPPED:'Sıkışmış'}
+ const yesNo=v=>en?(v?'Yes':'No'):(v?'Evet':'Hayır')
+ const fields=[num(row.posX)+' / '+num(row.posY),num(row.temperature)+' °C',yesNo(row.smokeDetected),status[row.victimStatus],row.acousticHit?num(row.acousticAngle)+'°':'—',yesNo(row.isStuck)]
+ fireStudy.querySelectorAll('dd').forEach((el,i)=>el.textContent=fields[i])
+}
+slider.oninput=showReading
+fireStudy.onclose=()=>demo.pause()
 document.querySelectorAll('.preview').forEach(trigger=>{
 const study=document.getElementById(trigger.getAttribute('aria-controls'))
 const chapters=study.querySelectorAll('.chapters button')
 function selectChapter(active){
+ if(study===fireStudy)demo.pause()
  chapters.forEach(control=>{
   const selected=control===active
   control.setAttribute('aria-pressed',selected)
@@ -243,7 +313,8 @@ function selectChapter(active){
 chapters.forEach(control=>control.onclick=()=>selectChapter(control))
 trigger.closest('article').onclick=()=>{
  selectChapter(chapters[0])
- if(study===airStudy)plotErrors('RMSE')
+ if(study===fireStudy)showReading()
+ else if(study===airStudy)plotErrors('RMSE')
  else if(study.id==='study')plot('MATR')
  study.showModal()
  study.scrollTop=0
