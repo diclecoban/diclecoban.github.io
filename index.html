@@ -21,11 +21,12 @@
 </section>
 <section id="projects"><h2 data-en="Selected projects">Seçili projeler</h2>
 <div class="grid">
-<a href="https://github.com/diclecoban/Graduation-Project">
+<article class="battery">
 <small data-en="01 / Machine learning">01 / Makine öğrenmesi</small>
 <h3 data-en="Battery lifetime prediction">Pil ömrü tahmini</h3>
-<p data-en="I derived 34 features from the first 100 battery cycles and compared seven model families. CatBoost performed best on MATR (R² 0.575) and Random Forest on HUST (R² 0.340). I investigated why performance dropped when transferring models between datasets.">İlk 100 döngüdeki kapasite ölçümlerinden 34 özellik çıkardım ve yedi model ailesini karşılaştırdım. En iyi sonuçları MATR’da CatBoost (R² 0,575), HUST’ta Random Forest (R² 0,340) verdi. Modellerin diğer veri kümesinde neden daha fazla hata yaptığını araştırdım.</p>
-<b>Python · CatBoost · Random Forest</b></a>
+<p data-en="Can the first 100 cycles tell us how long a lithium-ion battery will last? I compared seven models on two datasets and investigated why their predictions changed when I switched datasets.">Bir lityum iyon pilin ömrünü ilk 100 döngüden tahmin edebilir miyiz? İki veri kümesinde yedi modeli karşılaştırdım ve veri kümesi değiştiğinde tahminlerin neden sapma gösterdiğini araştırdım.</p>
+<b>Python · CatBoost · Random Forest</b>
+<button id="preview" aria-haspopup="dialog" aria-controls="study" data-en="Preview project">Projeyi önizle</button></article>
 <a href="https://github.com/diclecoban/BigData-AirQuality">
 <small data-en="02 / Data engineering">02 / Veri mühendisliği</small><h3 data-en="Istanbul air quality">İstanbul’da hava kalitesi</h3>
 <p data-en="A pipeline for monitoring and predicting air quality in Istanbul. Kafka collects incoming readings, Spark processes the stream, and MLflow tracks experiments with models trained on historical data.">İstanbul’da hava kalitesini izleyen ve tahmin üreten bir veri hattı. Kafka üzerinden gelen ölçümleri Spark işliyor. MLflow, geçmiş verilerle eğitilen modellerin deney sonuçlarını karşılaştırmayı sağlıyor.</p>
@@ -62,6 +63,22 @@
 </div></section>
 </main>
 <footer id="contact"><small data-en="Contact">İletişim</small><a href="mailto:diclecoban02@gmail.com">diclecoban02@gmail.com</a></footer>
+<dialog id="study" aria-labelledby="studyTitle">
+<form method="dialog"><button autofocus data-en="Close">Kapat</button></form>
+<small data-en="Graduation project">Bitirme projesi</small>
+<h2 id="studyTitle" data-en="Battery lifetime prediction">Pil ömrü tahmini</h2>
+<p data-en="I used early discharge measurements to predict the cycle at which a cell’s capacity falls to 85% of its initial value.">İlk deşarj ölçümlerini kullanarak pil kapasitesinin başlangıç değerinin %85’ine düşeceği döngüyü tahmin ettim.</p>
+<ol class="flow">
+<li><strong>100</strong><span data-en="early cycles">ilk döngü</span></li>
+<li><strong>34</strong><span data-en="capacity features">kapasite özelliği</span></li>
+<li><strong>7</strong><span data-en="model families">model ailesi</span></li>
+</ol>
+<div class="switch"><strong data-en="Model comparison">Model karşılaştırması</strong><div><button aria-pressed="true">MATR</button> <button aria-pressed="false">HUST</button></div></div>
+<p data-en="Mean R² across five runs on the selected dataset. Higher scores indicate a better fit.">Seçilen veri kümesinde beş çalıştırmanın ortalama R² değeri. Yüksek değer, modelin veriye daha iyi uyduğunu gösterir.</p>
+<div id="scores" aria-live="polite"></div>
+<p class="finding" data-en="When I trained on one dataset and tested on the other, even the best model scored below zero in both directions. The same early capacity patterns had different relationships to lifetime in each dataset.">Bir veri kümesinde eğitip diğerinde test ettiğimde her iki yönde de en iyi modelin R² değeri sıfırın altında kaldı. İlk döngülerdeki kapasite değişimleri ile pil ömrü arasındaki ilişki iki veri kümesinde farklıydı.</p>
+<div class="actions"><a href="https://github.com/diclecoban/Graduation-Project" data-en="View on GitHub">GitHub’da incele</a><a href="https://github.com/diclecoban/Graduation-Project/blob/HEAD/outputs/results_v2_34feat_log/results_summary.csv" data-en="Results (CSV)">Sonuçlar (CSV)</a></div>
+</dialog>
 <script>
 const button=document.querySelector('button')
 const translations=document.querySelectorAll('[data-en]')
@@ -76,5 +93,26 @@ function setLanguage(en){
 }
 button.onclick=()=>setLanguage(document.documentElement.lang==='tr')
 setLanguage(!navigator.language.startsWith('tr'))
+// Mean test R², n_cycles=100, outputs/results_v2_34feat_log/results_summary.csv
+const results = {"MATR": [["Elastic Net", 0.301], ["PLS", 0.434], ["Random Forest", 0.52], ["XGBoost", 0.527], ["CatBoost", 0.575], ["Gaussian Process", 0.362], ["Stacking", 0.544]], "HUST": [["Elastic Net", 0.204], ["PLS", 0.191], ["Random Forest", 0.34], ["XGBoost", 0.291], ["CatBoost", 0.284], ["Gaussian Process", 0.258], ["Stacking", 0.267]]}
+const study=document.querySelector('#study')
+const options=study.querySelectorAll('.switch button')
+function plot(dataset){
+ options.forEach(el=>el.setAttribute('aria-pressed',el.textContent===dataset))
+ const format=new Intl.NumberFormat(document.documentElement.lang,{minimumFractionDigits:3})
+ document.querySelector('#scores').innerHTML=results[dataset].slice().sort((a,b)=>b[1]-a[1])
+ .map(([name,value])=>`<div>${name}<i aria-hidden="true" style="--score:${value*100}%"></i><b>${format.format(value)}</b></div>`).join('')
+}
+options.forEach(el=>el.onclick=()=>plot(el.textContent))
+document.querySelector('.battery').onclick=()=>{
+ plot('MATR')
+ study.showModal()
+ study.scrollTop=0
+}
+study.onclick=e=>{
+ if(e.target!==study || !e.detail)return
+ const r=study.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)study.close()
+}
 </script>
 </html>
