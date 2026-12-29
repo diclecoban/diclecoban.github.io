@@ -74,3 +74,11 @@ html:has(dialog[open]){overflow:hidden}
 #scores>div:first-child i{background:linear-gradient(to right,#6037ce var(--score),#e8e5ee var(--score))}
 .finding{border-left:3px solid #7854d7;padding-left:12px}
 @media(max-width:420px){.flow{gap:7px}#scores>div{font-size:12px;gap:6px}#study small{letter-spacing:1px}}
+.transfer{border-top:1px solid #d9d6df;margin-top:18px;padding-top:18px}
+.transfer table{width:100%;border-collapse:collapse;font-size:clamp(12px,3vw,14px);font-variant-numeric:tabular-nums}
+.transfer th,.transfer td{text-align:right;padding:9px 5px}
+.transfer th:first-child{text-align:left;font-weight:400}
+.transfer tr:last-child td,.transfer tr:last-child th{background:#eae5fc;color:#483095}
+.transfer thead th{background:#eeeef0}
+#study .transfer small{font-size:11px;line-height:1.5;letter-spacing:.6px}
+#study form{position:sticky;top:0;background:#faf9f5;border-radius:22px;z-index:1}

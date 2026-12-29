@@ -74,9 +74,21 @@
 <li><strong>7</strong><span data-en="model families">model ailesi</span></li>
 </ol>
 <div class="switch"><strong data-en="Model comparison">Model karşılaştırması</strong><div><button aria-pressed="true">MATR</button> <button aria-pressed="false">HUST</button></div></div>
-<p data-en="Mean R² across five runs on the selected dataset. Higher scores indicate a better fit.">Seçilen veri kümesinde beş çalıştırmanın ortalama R² değeri. Yüksek değer, modelin veriye daha iyi uyduğunu gösterir.</p>
+<p data-en="Mean R² over five runs using all 34 features. Higher scores indicate a better fit.">34 özelliğin tamamıyla yapılan beş deneyin ortalama R² değeri. Yüksek değer, modelin veriye daha iyi uyduğunu gösterir.</p>
 <div id="scores" aria-live="polite"></div>
-<p class="finding" data-en="When I trained on one dataset and tested on the other, even the best model scored below zero in both directions. The same early capacity patterns had different relationships to lifetime in each dataset.">Bir veri kümesinde eğitip diğerinde test ettiğimde her iki yönde de en iyi modelin R² değeri sıfırın altında kaldı. İlk döngülerdeki kapasite değişimleri ile pil ömrü arasındaki ilişki iki veri kümesinde farklıydı.</p>
+<section class="transfer">
+<strong data-en="What changed on a new dataset?">Veri kümesi değişince ne oldu?</strong>
+<p data-en="The same capacity patterns related to lifetime differently in each dataset. Calibrating with 20 labeled cells from the target dataset improved R² in both directions, but the predictions still fell short of using the target mean.">Kapasite değişimi ile pil ömrü arasındaki ilişki iki veri kümesinde farklıydı. Hedef kümeden ömrü bilinen 20 pille kalibrasyon yaptığımda R² iki yönde de yükseldi. Yine de hedef kümenin ortalamasını kullanmak daha iyi sonuç verdi.</p>
+<table>
+<thead><tr><th data-en="Training dataset">Eğitim kümesi</th><th>HUST</th><th>MATR</th></tr></thead>
+<tbody>
+<tr><th data-en="Test dataset">Test kümesi</th><td>MATR</td><td>HUST</td></tr>
+<tr><th data-en="Direct transfer · R²">Doğrudan aktarım · R²</th><td data-en="−2.052">−2,052</td><td data-en="−8.125">−8,125</td></tr>
+<tr><th data-en="After calibration · R²">Kalibrasyon sonrası · R²</th><td data-en="−0.049">−0,049</td><td data-en="−0.020">−0,020</td></tr>
+</tbody></table>
+<p class="finding" data-en="How often did the prediction interval contain the actual lifetime? With source data alone, coverage was 29% on MATR and 17% on HUST. Adapting the intervals to the target data brought both to 91%, close to the 90% goal.">Gerçek pil ömrü ne sıklıkla tahmin aralığında kaldı? Yalnızca kaynak verisiyle oluşturulan aralıklar MATR’da %29, HUST’ta %17 kapsama sağladı. Aralıkları hedef veriye uyarladığımda iki kümede de %91’e ulaştım. Hedefim %90’dı.</p>
+<small data-en="Final presentation · 17 June 2026 · Slides 10–11">Final sunumu · 17 Haziran 2026 · Slayt 10–11</small>
+</section>
 <div class="actions"><a href="https://github.com/diclecoban/Graduation-Project" data-en="View on GitHub">GitHub’da incele</a><a href="https://github.com/diclecoban/Graduation-Project/blob/HEAD/outputs/results_v2_34feat_log/results_summary.csv" data-en="Results (CSV)">Sonuçlar (CSV)</a></div>
 </dialog>
 <script>
