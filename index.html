@@ -32,10 +32,11 @@
 <p data-en="A pipeline for monitoring and predicting air quality in Istanbul. Kafka collects incoming readings, Spark processes the stream, and MLflow tracks experiments with models trained on historical data.">İstanbul’da hava kalitesini izleyen ve tahmin üreten bir veri hattı. Kafka üzerinden gelen ölçümleri Spark işliyor. MLflow, geçmiş verilerle eğitilen modellerin deney sonuçlarını karşılaştırmayı sağlıyor.</p>
 <b>Kafka · PySpark · MLflow</b>
 <button class="preview" aria-haspopup="dialog" aria-controls="airStudy" data-en="Preview project">Projeyi önizle</button></article>
-<a href="https://github.com/diclecoban/InSight">
+<article class="insight">
 <small data-en="03 / Mobile development">03 / Mobil geliştirme</small><h3>InSight</h3>
-<p data-en="An iOS app that scans skincare product information and displays a three-level risk rating. The SwiftUI client connects to an Express API that handles email verification and session renewal.">Kozmetik ürünlerinin bilgilerini tarayıp üç seviyeli bir risk değerlendirmesi sunan iOS uygulaması. SwiftUI arayüzü, e-posta doğrulama ve oturum yenileme işlemleri için Express API’ye bağlanıyor.</p>
-<b>SwiftUI · Node.js · PostgreSQL</b></a>
+<p data-en="An iOS app that scans cosmetic barcodes and compares ingredients with a user profile. The SwiftUI client connects to an Express API that handles email verification and session renewal.">Kozmetik ürünlerinin barkodunu tarayıp içeriklerini kullanıcı profiliyle karşılaştıran iOS uygulaması. SwiftUI arayüzü, e-posta doğrulama ve oturum yenileme işlemleri için Express API’ye bağlanıyor.</p>
+<b>SwiftUI · Node.js · PostgreSQL</b>
+<button class="preview" aria-haspopup="dialog" aria-controls="insightStudy" data-en="Preview project">Projeyi önizle</button></article>
 <article class="robot">
 <small data-en="04 / Robotics · Team project">04 / Robotik · Ekip projesi</small><h3>FireBot G7</h3>
 <p data-en="Our eight-person team built an autonomous rescue robot. I led the Unity digital twin and designed a 3D dashboard that maps the robot’s location, people in need of rescue and the direction of distress calls. I also helped integrate computer vision and audio navigation.">Sekiz kişilik ekibimizle otonom bir arama kurtarma robotu geliştirdik. Unity’de dijital ikiz çalışmalarına liderlik ettim. Robotun konumunu, tespit edilen kişileri ve yardım seslerinin yönünü gösteren 3B paneli tasarladım. Görüntü işleme ve sesle yön bulma modüllerinin entegrasyonuna da katkı sağladım.</p>
@@ -147,6 +148,48 @@
 </section>
 <div class="actions"><a href="https://github.com/diclecoban/BigData-AirQuality" data-en="View on GitHub">GitHub’da incele</a><a href="https://github.com/diclecoban/BigData-AirQuality/blob/HEAD/final_report/final_report.tex" data-en="Report source">Rapor kaynağı</a></div>
 </dialog>
+<dialog id="insightStudy" aria-labelledby="insightTitle">
+<div class="studyHead"><form method="dialog"><button autofocus data-en="Close">Kapat</button></form>
+<small data-en="iOS application">iOS uygulaması</small>
+<h2 id="insightTitle">InSight</h2>
+<div class="chapters"><button aria-controls="ios-welcome" data-en="Overview">Özet</button>
+<button aria-controls="ios-home" data-en="Home">Ana ekran</button>
+<button aria-controls="ios-review" data-en="Analysis">Analiz</button>
+<button aria-controls="ios-detail" data-en="Report">Rapor</button>
+<button aria-controls="ios-lists" data-en="Saved">Kayıtlar</button>
+</div></div>
+<section class="panel" id="ios-welcome" hidden>
+<div><h3 data-en="From barcode to product review">Bir barkoddan ürün incelemesine</h3>
+<p data-en="InSight is an iOS app that compares cosmetic ingredients with a user profile. After a barcode scan, it shows product information and ingredients flagged for review.">InSight, kozmetik ürünlerinin içeriklerini kullanıcı profiliyle karşılaştıran bir iOS uygulaması. Barkodu okuttuktan sonra ürün bilgilerini ve dikkat gerektiren bileşenleri tek ekranda gösteriyor.</p><p data-en="The SwiftUI interface connects to a Node.js API backed by PostgreSQL for account verification and product lookups.">SwiftUI arayüzü, hesap doğrulama ve ürün sorguları için Node.js ve PostgreSQL kullanan bir API’ye bağlanıyor.</p>
+<p class="note" data-en="iPhone 16 simulator · Sample data">iPhone 16 simülatörü · Örnek veriler</p></div>
+<figure><a href="figures/insight-welcome.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/insight-welcome.png" alt="InSight · Özet / Overview"><span data-en="View full size">Tam boy aç</span></a></figure>
+</section>
+<section class="panel" id="ios-home" hidden>
+<div><h3 data-en="Recent checks at a glance">Son incelemeler bir arada</h3>
+<p data-en="The home screen shows the latest product and a summary of saved reviews. Users can revisit a previous result without scanning the barcode again.">Ana ekran en son incelenen ürünü ve kayıtlı değerlendirmelerin özetini gösteriyor. Kullanıcı daha önce taradığı bir ürüne barkodu yeniden okutmadan dönebiliyor.</p><p data-en="The tab bar provides access to the profile, barcode scanner and saved products.">Alt menüden profile, barkod tarayıcıya ve kayıtlı ürünlere erişilebiliyor.</p>
+<p class="note" data-en="iPhone 16 simulator · Sample data">iPhone 16 simülatörü · Örnek veriler</p></div>
+<figure><a href="figures/insight-home.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/insight-home.png" alt="InSight · Ana ekran / Home"><span data-en="View full size">Tam boy aç</span></a></figure>
+</section>
+<section class="panel" id="ios-review" hidden>
+<div><h3 data-en="How does a product match a profile?">Ürün profille nasıl eşleşiyor?</h3>
+<p data-en="The result separates matches with a user’s listed allergies from other ingredients flagged for attention.">Sonuç ekranı, kullanıcının belirttiği alerjilerle eşleşen içerikleri ve dikkat gerektiren bileşenleri ayrı ayrı gösteriyor.</p><p data-en="In this example, no listed allergy matches. The app still flags one ingredient and notes that evidence is limited for some ingredients.">Bu örnekte alerji eşleşmesi yok. Uygulama yine de bir bileşeni işaretliyor ve bazı içerikler için kanıtların sınırlı olduğunu belirtiyor.</p>
+<p class="note" data-en="iPhone 16 simulator · Sample data">iPhone 16 simülatörü · Örnek veriler</p></div>
+<figure><a href="figures/insight-review.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/insight-review.png" alt="InSight · Analiz / Analysis"><span data-en="View full size">Tam boy aç</span></a></figure>
+</section>
+<section class="panel" id="ios-detail" hidden>
+<div><h3 data-en="What informs the result?">Sonucun arkasındaki veriler</h3>
+<p data-en="The detailed report identifies the source of the ingredient list and shows the confidence level attached to that data.">Ayrıntılı rapor, içerik listesinin hangi kaynaktan geldiğini ve veriye duyulan güven düzeyini gösteriyor.</p><p data-en="The sample barcode passes the format check. The report separately notes that GS1 registration has yet to be verified.">Örnek raporda barkodun biçimi geçerli. Uygulama, GS1 üzerinden kayıt doğrulamasının henüz yapılmadığını ayrıca belirtiyor.</p>
+<p class="note" data-en="iPhone 16 simulator · Sample data">iPhone 16 simülatörü · Örnek veriler</p></div>
+<figure><a href="figures/insight-detail.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/insight-detail.png" alt="InSight · Rapor / Report"><span data-en="View full size">Tam boy aç</span></a></figure>
+</section>
+<section class="panel" id="ios-lists" hidden>
+<div><h3 data-en="Filtering saved reviews">Kaydedilen ürünleri filtreleme</h3>
+<p data-en="Users can search saved products and combine category and assessment filters to narrow down their results.">Kullanıcılar kayıtlı ürünlerde arama yapabiliyor, ürün kategorisini ve değerlendirme durumunu birlikte filtreleyebiliyor.</p><p data-en="A separate group for products with insufficient data makes incomplete assessments easier to identify.">Yeterli veri bulunmayan ürünlerin ayrı bir grupta gösterilmesi, eksik değerlendirmeleri ayırt etmeyi kolaylaştırıyor.</p>
+<p class="note" data-en="iPhone 16 simulator · Sample data">iPhone 16 simülatörü · Örnek veriler</p></div>
+<figure><a href="figures/insight-lists.png" target="_blank" rel="noopener"><img loading="lazy" src="figures/insight-lists.png" alt="InSight · Kayıtlar / Saved"><span data-en="View full size">Tam boy aç</span></a></figure>
+</section>
+<div class="actions"><a href="https://github.com/diclecoban/InSight" data-en="View on GitHub">GitHub’da incele</a></div>
+</dialog>
 <script>
 const button=document.querySelector('button')
 const translations=document.querySelectorAll('[data-en]')
@@ -201,7 +244,7 @@ chapters.forEach(control=>control.onclick=()=>selectChapter(control))
 trigger.closest('article').onclick=()=>{
  selectChapter(chapters[0])
  if(study===airStudy)plotErrors('RMSE')
- else plot('MATR')
+ else if(study.id==='study')plot('MATR')
  study.showModal()
  study.scrollTop=0
 }
